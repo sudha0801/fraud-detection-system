@@ -1,0 +1,365 @@
+{
+  "best_autoencoder": {
+    "experiment_id": "ae_normal_b12",
+    "selection_objective": "maximum_validation_f1_then_pr_auc_then_precision",
+    "validation_f1": 0.5405405405405406,
+    "validation_threshold": 3.3135988589967225
+  },
+  "experiments": [
+    {
+      "architecture": {
+        "bottleneck_units": 4,
+        "decoder_hidden_units": 24,
+        "encoder_hidden_units": 24,
+        "hidden_activation": "relu",
+        "input_dimensions": 31,
+        "output_activation": "linear"
+      },
+      "experiment_id": "ae_normal_b4",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "fit_population": {
+        "early_stopping_legitimate_count": 19825,
+        "excluded_train_fraud_count": 366,
+        "model_fit_legitimate_count": 178416
+      },
+      "model": "TensorFlow Keras dense autoencoder",
+      "model_parameter_count": 1763,
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "StandardScaler fitted on earlier legitimate model-fit rows only"
+      },
+      "score_direction": "reconstruction_mse; higher is more anomalous/riskier",
+      "training_history": {
+        "best_epoch_by_internal_normal_validation_loss": 40,
+        "best_internal_normal_validation_loss": 0.6480212807655334,
+        "epochs_completed": 40,
+        "final_internal_normal_validation_loss": 0.6480212807655334,
+        "final_training_loss": 0.49112772941589355
+      },
+      "training_hyperparameters": {
+        "batch_size": 512,
+        "early_stopping_patience": 5,
+        "learning_rate": 0.001,
+        "loss": "mean_squared_error",
+        "max_epochs": 40,
+        "optimizer": "Adam",
+        "random_state": 42
+      },
+      "training_population": "legitimate_train_rows_only",
+      "training_seconds": 28.315,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.005658161631258674,
+          "false_negative": 2,
+          "false_positive": 18626,
+          "flag_rate": 0.43890690351990225,
+          "flagged_count": 18679,
+          "precision": 0.002837410996306012,
+          "recall": 0.9636363636363636,
+          "threshold": 0.5,
+          "true_negative": 23877,
+          "true_positive": 53
+        },
+        "pr_auc": 0.09223123470359351,
+        "roc_auc": 0.950801333809592,
+        "validation_f1_threshold": {
+          "f1": 0.24880382775119617,
+          "false_negative": 29,
+          "false_positive": 128,
+          "flag_rate": 0.00361859109920579,
+          "flagged_count": 154,
+          "precision": 0.16883116883116883,
+          "recall": 0.4727272727272727,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 8.09618158789057,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42375,
+          "true_positive": 26
+        }
+      }
+    },
+    {
+      "architecture": {
+        "bottleneck_units": 8,
+        "decoder_hidden_units": 24,
+        "encoder_hidden_units": 24,
+        "hidden_activation": "relu",
+        "input_dimensions": 31,
+        "output_activation": "linear"
+      },
+      "experiment_id": "ae_normal_b8",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "fit_population": {
+        "early_stopping_legitimate_count": 19825,
+        "excluded_train_fraud_count": 366,
+        "model_fit_legitimate_count": 178416
+      },
+      "model": "TensorFlow Keras dense autoencoder",
+      "model_parameter_count": 1959,
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "StandardScaler fitted on earlier legitimate model-fit rows only"
+      },
+      "score_direction": "reconstruction_mse; higher is more anomalous/riskier",
+      "training_history": {
+        "best_epoch_by_internal_normal_validation_loss": 40,
+        "best_internal_normal_validation_loss": 0.404503732919693,
+        "epochs_completed": 40,
+        "final_internal_normal_validation_loss": 0.404503732919693,
+        "final_training_loss": 0.2923882305622101
+      },
+      "training_hyperparameters": {
+        "batch_size": 512,
+        "early_stopping_patience": 5,
+        "learning_rate": 0.001,
+        "loss": "mean_squared_error",
+        "max_epochs": 40,
+        "optimizer": "Adam",
+        "random_state": 42
+      },
+      "training_population": "legitimate_train_rows_only",
+      "training_seconds": 26.496,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.011366120218579235,
+          "false_negative": 3,
+          "false_positive": 9043,
+          "flag_rate": 0.21370835095634194,
+          "flagged_count": 9095,
+          "precision": 0.005717427157779,
+          "recall": 0.9454545454545454,
+          "threshold": 0.5,
+          "true_negative": 33460,
+          "true_positive": 52
+        },
+        "pr_auc": 0.12886164306981074,
+        "roc_auc": 0.954709079359104,
+        "validation_f1_threshold": {
+          "f1": 0.30927835051546393,
+          "false_negative": 25,
+          "false_positive": 109,
+          "flag_rate": 0.0032661309272052257,
+          "flagged_count": 139,
+          "precision": 0.2158273381294964,
+          "recall": 0.5454545454545454,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 5.73474596840766,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42394,
+          "true_positive": 30
+        }
+      }
+    },
+    {
+      "architecture": {
+        "bottleneck_units": 12,
+        "decoder_hidden_units": 24,
+        "encoder_hidden_units": 24,
+        "hidden_activation": "relu",
+        "input_dimensions": 31,
+        "output_activation": "linear"
+      },
+      "experiment_id": "ae_normal_b12",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "fit_population": {
+        "early_stopping_legitimate_count": 19825,
+        "excluded_train_fraud_count": 366,
+        "model_fit_legitimate_count": 178416
+      },
+      "model": "TensorFlow Keras dense autoencoder",
+      "model_parameter_count": 2155,
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "StandardScaler fitted on earlier legitimate model-fit rows only"
+      },
+      "score_direction": "reconstruction_mse; higher is more anomalous/riskier",
+      "training_history": {
+        "best_epoch_by_internal_normal_validation_loss": 40,
+        "best_internal_normal_validation_loss": 0.28370189666748047,
+        "epochs_completed": 40,
+        "final_internal_normal_validation_loss": 0.28370189666748047,
+        "final_training_loss": 0.1994151771068573
+      },
+      "training_hyperparameters": {
+        "batch_size": 512,
+        "early_stopping_patience": 5,
+        "learning_rate": 0.001,
+        "loss": "mean_squared_error",
+        "max_epochs": 40,
+        "optimizer": "Adam",
+        "random_state": 42
+      },
+      "training_population": "legitimate_train_rows_only",
+      "training_seconds": 29.098,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.018875192604006163,
+          "false_negative": 6,
+          "false_positive": 5088,
+          "flag_rate": 0.12070586023779313,
+          "flagged_count": 5137,
+          "precision": 0.009538641230290053,
+          "recall": 0.8909090909090909,
+          "threshold": 0.5,
+          "true_negative": 37415,
+          "true_positive": 49
+        },
+        "pr_auc": 0.3182012461976021,
+        "roc_auc": 0.9517206272070634,
+        "validation_f1_threshold": {
+          "f1": 0.5405405405405406,
+          "false_negative": 15,
+          "false_positive": 53,
+          "flag_rate": 0.0021852530664034963,
+          "flagged_count": 93,
+          "precision": 0.43010752688172044,
+          "recall": 0.7272727272727273,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 3.3135988589967225,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42450,
+          "true_positive": 40
+        }
+      }
+    }
+  ],
+  "fit_population": {
+    "early_stopping_legitimate_count": 19825,
+    "excluded_train_fraud_count": 366,
+    "model_fit_legitimate_count": 178416
+  },
+  "generated_at_utc": "2026-08-21T17:24:24.575388+00:00",
+  "input_partitions": {
+    "train": "data/processed/creditcard_phase5_train.csv.gz",
+    "validation": "data/processed/creditcard_phase5_validation.csv.gz"
+  },
+  "internal_normal_validation_fraction": 0.1,
+  "manifest_schema_version": 1,
+  "model_family": "TensorFlow Keras dense autoencoder",
+  "partitions": {
+    "train": {
+      "fraud_count": 366,
+      "fraud_rate": 0.0018428353482002145,
+      "legitimate_count": 198241,
+      "row_count": 198607
+    },
+    "validation": {
+      "fraud_count": 55,
+      "fraud_rate": 0.0012923539640020678,
+      "legitimate_count": 42503,
+      "row_count": 42558
+    }
+  },
+  "phase": 9,
+  "provisional_phase10_reference": {
+    "best_autoencoder_id": "ae_normal_b12",
+    "best_autoencoder_validation_f1": 0.5405405405405406,
+    "experiment_id": "rf_engineered_weighted_d20",
+    "selection_objective": "retained_higher_or_equal_validation_f1",
+    "status": "Phase 10 comparison reference only; not a final deployment selection.",
+    "track": "supervised",
+    "validation_f1": 0.8712871287128713,
+    "validation_threshold": 0.15
+  },
+  "test_partition_policy": "The Phase 5 test data is not an allowed Phase 9 input and was not read, resampled, scored, or used for selection.",
+  "training_policy": "fit on legitimate training rows only"
+}

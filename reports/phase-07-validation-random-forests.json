@@ -1,0 +1,391 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "rf_engineered_weighted_d14",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "imbalance_treatment": "balanced_subsample",
+      "model": "RandomForestClassifier",
+      "model_hyperparameters": {
+        "bootstrap": true,
+        "class_weight": "balanced_subsample",
+        "criterion": "log_loss",
+        "max_depth": 14,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "not required by tree splits"
+      },
+      "training_seconds": 353.405,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.8297872340425532,
+          "false_negative": 16,
+          "false_positive": 0,
+          "flag_rate": 0.0009163964472014663,
+          "flagged_count": 39,
+          "precision": 1.0,
+          "recall": 0.7090909090909091,
+          "threshold": 0.5,
+          "true_negative": 42503,
+          "true_positive": 39
+        },
+        "pr_auc": 0.8707243845258544,
+        "roc_auc": 0.9669488570860238,
+        "validation_f1_threshold": {
+          "f1": 0.8712871287128713,
+          "false_negative": 11,
+          "false_positive": 2,
+          "flag_rate": 0.0010808778608017294,
+          "flagged_count": 46,
+          "precision": 0.9565217391304348,
+          "recall": 0.8,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 0.1623252884527306,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42501,
+          "true_positive": 44
+        }
+      }
+    },
+    {
+      "experiment_id": "rf_engineered_weighted_d20",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "imbalance_treatment": "balanced_subsample",
+      "model": "RandomForestClassifier",
+      "model_hyperparameters": {
+        "bootstrap": true,
+        "class_weight": "balanced_subsample",
+        "criterion": "log_loss",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "not required by tree splits"
+      },
+      "training_seconds": 371.535,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.8297872340425532,
+          "false_negative": 16,
+          "false_positive": 0,
+          "flag_rate": 0.0009163964472014663,
+          "flagged_count": 39,
+          "precision": 1.0,
+          "recall": 0.7090909090909091,
+          "threshold": 0.5,
+          "true_negative": 42503,
+          "true_positive": 39
+        },
+        "pr_auc": 0.8748043348465512,
+        "roc_auc": 0.9606213892923067,
+        "validation_f1_threshold": {
+          "f1": 0.8712871287128713,
+          "false_negative": 11,
+          "false_positive": 2,
+          "flag_rate": 0.0010808778608017294,
+          "flagged_count": 46,
+          "precision": 0.9565217391304348,
+          "recall": 0.8,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 0.15,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42501,
+          "true_positive": 44
+        }
+      }
+    },
+    {
+      "experiment_id": "rf_engineered_smote_5pct_d14",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "imbalance_treatment": "smote_5_percent",
+      "model": "RandomForestClassifier",
+      "model_hyperparameters": {
+        "bootstrap": true,
+        "class_weight": null,
+        "criterion": "log_loss",
+        "max_depth": 14,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "StandardScaler fitted inside the SMOTE training pipeline"
+      },
+      "smote": {
+        "k_neighbors": 5,
+        "random_state": 42,
+        "sampling_strategy": 0.05,
+        "scope": "training rows only, inside the imbalanced-learn pipeline"
+      },
+      "training_seconds": 513.785,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.845360824742268,
+          "false_negative": 14,
+          "false_positive": 1,
+          "flag_rate": 0.000986888481601579,
+          "flagged_count": 42,
+          "precision": 0.9761904761904762,
+          "recall": 0.7454545454545455,
+          "threshold": 0.5,
+          "true_negative": 42502,
+          "true_positive": 41
+        },
+        "pr_auc": 0.8737237932756536,
+        "roc_auc": 0.9878622471568852,
+        "validation_f1_threshold": {
+          "f1": 0.8571428571428571,
+          "false_negative": 13,
+          "false_positive": 1,
+          "flag_rate": 0.0010103858264016166,
+          "flagged_count": 43,
+          "precision": 0.9767441860465116,
+          "recall": 0.7636363636363637,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 0.48897970892156933,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42502,
+          "true_positive": 42
+        }
+      }
+    },
+    {
+      "experiment_id": "rf_engineered_smote_5pct_d20",
+      "feature_columns": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount_log1p",
+        "Amount_is_zero"
+      ],
+      "feature_set": "amount_engineered",
+      "imbalance_treatment": "smote_5_percent",
+      "model": "RandomForestClassifier",
+      "model_hyperparameters": {
+        "bootstrap": true,
+        "class_weight": null,
+        "criterion": "log_loss",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "random_state": 42
+      },
+      "preprocessing": {
+        "missing_value_imputation": "not required after Phase 4 validation",
+        "scaler": "StandardScaler fitted inside the SMOTE training pipeline"
+      },
+      "smote": {
+        "k_neighbors": 5,
+        "random_state": 42,
+        "sampling_strategy": 0.05,
+        "scope": "training rows only, inside the imbalanced-learn pipeline"
+      },
+      "training_seconds": 502.807,
+      "validation_metrics": {
+        "default_threshold_0_5": {
+          "f1": 0.845360824742268,
+          "false_negative": 14,
+          "false_positive": 1,
+          "flag_rate": 0.000986888481601579,
+          "flagged_count": 42,
+          "precision": 0.9761904761904762,
+          "recall": 0.7454545454545455,
+          "threshold": 0.5,
+          "true_negative": 42502,
+          "true_positive": 41
+        },
+        "pr_auc": 0.8753968627458454,
+        "roc_auc": 0.989611856275386,
+        "validation_f1_threshold": {
+          "f1": 0.8571428571428571,
+          "false_negative": 13,
+          "false_positive": 1,
+          "flag_rate": 0.0010103858264016166,
+          "flagged_count": 43,
+          "precision": 0.9767441860465116,
+          "recall": 0.7636363636363637,
+          "selection_objective": "maximum_validation_f1",
+          "threshold": 0.48,
+          "tie_breaker": "higher_precision_then_higher_threshold",
+          "true_negative": 42502,
+          "true_positive": 42
+        }
+      }
+    }
+  ],
+  "generated_at_utc": "2026-08-21T16:54:36.108386+00:00",
+  "input_partitions": {
+    "train": "data/processed/creditcard_phase5_train.csv.gz",
+    "validation": "data/processed/creditcard_phase5_validation.csv.gz"
+  },
+  "manifest_schema_version": 1,
+  "model_family": "Random Forest",
+  "partitions": {
+    "train": {
+      "fraud_count": 366,
+      "fraud_rate": 0.0018428353482002145,
+      "legitimate_count": 198241,
+      "row_count": 198607
+    },
+    "validation": {
+      "fraud_count": 55,
+      "fraud_rate": 0.0012923539640020678,
+      "legitimate_count": 42503,
+      "row_count": 42558
+    }
+  },
+  "phase": 7,
+  "provisional_phase8_reference": {
+    "experiment_id": "rf_engineered_weighted_d20",
+    "phase6_comparison": {
+      "phase6_reference_id": "lr_engineered_smote_5pct",
+      "phase6_reference_validation_f1": 0.8,
+      "phase7_selected_validation_f1": 0.8712871287128713
+    },
+    "selection_objective": "maximum_validation_f1_then_pr_auc_then_precision",
+    "status": "Phase 8 anomaly-detection reference only; not a final deployment selection.",
+    "validation_f1": 0.8712871287128713,
+    "validation_threshold": 0.15
+  },
+  "test_partition_policy": "The Phase 5 test data is not an allowed Phase 7 input and was not read, resampled, scored, or used for selection."
+}

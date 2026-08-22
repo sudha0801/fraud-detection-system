@@ -1,0 +1,52 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Python quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install project and quality dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev,api,app]"
+
+      - name: Lint
+        run: python -m ruff check src api app tests
+
+      - name: Test
+        run: |
+          # The selected Phase 10 artifact is deliberately ignored by Git. These
+          # two artifact-backed tests run locally and in release verification.
+          python -m pytest --ignore=tests/unit/test_model_service.py --ignore=tests/integration/test_api.py
+
+  compose-build:
+    name: Docker Compose config and build
+    runs-on: ubuntu-latest
+    needs: quality
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: docker compose -f compose.yaml config --quiet
+
+      - name: Build Docker Compose services
+        run: docker compose -f compose.yaml build --pull

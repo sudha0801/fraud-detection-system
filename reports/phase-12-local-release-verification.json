@@ -1,0 +1,67 @@
+{
+  "phase": 12,
+  "verification_scope": "local Docker Compose packaging and deployment readiness",
+  "verified_at_utc": "2026-08-22T14:09:04.5014189Z",
+  "source_revision": {
+    "git_commit": null,
+    "state": "uncommitted local workspace",
+    "release_note": "This is a reproducible local verification record, not a tagged or published release."
+  },
+  "runtime": {
+    "docker_engine_version": "29.7.2",
+    "docker_compose_version": "5.4.0",
+    "compose_project": "fraud-detection-phase12",
+    "api_image_id": "sha256:a4a2cf5f0a5850353bed94b4fb3d289c3b9077bccb473c5a73ffdceaffe56bf0",
+    "ui_image_id": "sha256:194af860a9d3521eeb4c9f79653836e21f7967fed2fb88701627b94f66d9ffc3"
+  },
+  "selected_model": {
+    "model_version": "phase10-rf_engineered_weighted_d20",
+    "feature_set": "amount_engineered",
+    "review_threshold": 0.15,
+    "artifact_path": "models/final/fraud_risk_random_forest_phase10.joblib",
+    "artifact_sha256": "114adb3fe16ec9c00be94474cc2d36fd84e048e9a569436d21393532a3098acf",
+    "provenance_reports": [
+      "reports/phase-10-model-selection.json",
+      "reports/phase-10-final-test-evaluation.json"
+    ]
+  },
+  "compose_controls": {
+    "model_mount": "/app/models/final/fraud_risk_random_forest_phase10.joblib",
+    "model_mount_read_only": true,
+    "loopback_only_ports": [
+      "127.0.0.1:8000",
+      "127.0.0.1:8501"
+    ],
+    "containers_run_as": "fraudapp (uid/gid 10001)",
+    "read_only_root_filesystem": true,
+    "no_new_privileges": true,
+    "all_linux_capabilities_dropped": true,
+    "init_process_enabled": true
+  },
+  "validation": {
+    "compose_config_valid": true,
+    "api_health": "healthy",
+    "ui_health": "healthy",
+    "api_http_health_status": "ok",
+    "ui_http_health_response": "ok",
+    "ui_http_page_status": 200,
+    "api_metadata_artifact_sha_matches_local_file": true,
+    "synthetic_prediction_score_bounded": true,
+    "synthetic_prediction_recommendation_matches_threshold": true,
+    "prediction_rejects_class_label_status": 422,
+    "prediction_rejects_negative_amount_status": 422,
+    "ui_to_api_container_network_smoke_passed": true,
+    "safe_prediction_log_present": true,
+    "raw_transaction_assignments_absent_from_prediction_log": true,
+    "full_python_test_suite": "60 passed",
+    "ruff": "passed",
+    "pip_check": "passed"
+  },
+  "decision_boundary": "Human review recommendation only; no automated adverse action.",
+  "known_release_gates": [
+    "Create a source-control commit and tag before treating this as a release.",
+    "Push immutable images to an approved registry before remote deployment.",
+    "Configure HTTPS, authentication/authorization, centralized observability, and a managed secret store for any non-local environment.",
+    "The locked Phase 10 test evaluation was not rerun during Phase 12."
+  ]
+}

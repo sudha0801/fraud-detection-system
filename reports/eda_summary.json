@@ -1,0 +1,96 @@
+{
+  "amount_by_class": {
+    "0": {
+      "count": 283253,
+      "maximum": 25691.16,
+      "mean": 88.41357475472458,
+      "median": 22.0,
+      "p95": 365.0,
+      "p99": 1018.0575999999978,
+      "zero_amount_count": 1783
+    },
+    "1": {
+      "count": 473,
+      "maximum": 2125.87,
+      "mean": 123.87186046511628,
+      "median": 9.82,
+      "p95": 655.8199999999995,
+      "p99": 1364.136799999999,
+      "zero_amount_count": 25
+    }
+  },
+  "figure_paths": [
+    "C:/Users/User/Documents/Codex/2026-08-21/files-pasted-by-the-user-let/outputs/fraud-detection-system/reports/figures/01_class_distribution.png",
+    "C:/Users/User/Documents/Codex/2026-08-21/files-pasted-by-the-user-let/outputs/fraud-detection-system/reports/figures/02_amount_distribution_by_class.png",
+    "C:/Users/User/Documents/Codex/2026-08-21/files-pasted-by-the-user-let/outputs/fraud-detection-system/reports/figures/03_fraud_by_elapsed_hour.png",
+    "C:/Users/User/Documents/Codex/2026-08-21/files-pasted-by-the-user-let/outputs/fraud-detection-system/reports/figures/04_top_target_correlations.png"
+  ],
+  "fraud_rate": 0.001667101358352777,
+  "generated_at_utc": "2026-08-21T13:05:34.379930+00:00",
+  "hour_with_highest_observed_fraud_rate": {
+    "elapsed_hour": 26,
+    "fraud_count": 27,
+    "fraud_rate": 0.015561959654178675,
+    "transaction_count": 1735
+  },
+  "row_count": 283726,
+  "summary_schema_version": 1,
+  "target_counts": {
+    "0": 283253,
+    "1": 473
+  },
+  "time_window_seconds": {
+    "maximum": 172792.0,
+    "minimum": 0.0
+  },
+  "top_absolute_target_correlations": [
+    {
+      "correlation": -0.3134982729556793,
+      "feature": "V17"
+    },
+    {
+      "correlation": -0.29337538479004244,
+      "feature": "V14"
+    },
+    {
+      "correlation": -0.25071117720572017,
+      "feature": "V12"
+    },
+    {
+      "correlation": -0.20697123823505903,
+      "feature": "V10"
+    },
+    {
+      "correlation": -0.18718605284536083,
+      "feature": "V16"
+    },
+    {
+      "correlation": -0.18232224748340453,
+      "feature": "V3"
+    },
+    {
+      "correlation": -0.17234653244006812,
+      "feature": "V7"
+    },
+    {
+      "correlation": 0.14906710367009615,
+      "feature": "V11"
+    },
+    {
+      "correlation": 0.12932583072677128,
+      "feature": "V4"
+    },
+    {
+      "correlation": -0.10533971521707305,
+      "feature": "V18"
+    },
+    {
+      "correlation": -0.09448583378656274,
+      "feature": "V1"
+    },
+    {
+      "correlation": -0.09402128731255407,
+      "feature": "V9"
+    }
+  ]
+}

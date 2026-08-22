@@ -1,0 +1,2 @@
+# Runtime application dependencies. pyproject.toml is the source of truth.
+.[api,app]

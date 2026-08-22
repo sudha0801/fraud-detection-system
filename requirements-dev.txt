@@ -1,0 +1,2 @@
+# Development dependencies. Install from the repository root.
+.[dev,api,app]

@@ -1,0 +1,13 @@
+{
+  "fixed_validation_threshold": 0.15,
+  "model_artifact": {
+    "path": "models/final/fraud_risk_random_forest_phase10.joblib",
+    "sha256": "114adb3fe16ec9c00be94474cc2d36fd84e048e9a569436d21393532a3098acf",
+    "size_bytes": 3216839
+  },
+  "phase": 10,
+  "selected_experiment_id": "rf_engineered_weighted_d20",
+  "status": "test_evaluation_started_no_retuning_permitted",
+  "test_access_started_at_utc": "2026-08-21T17:38:43.939482+00:00",
+  "test_partition_path": "data/processed/creditcard_phase5_test.csv.gz"
+}

@@ -1,0 +1,29 @@
+{
+  "audit_schema_version": 1,
+  "clean_fraud_rate": 0.001667101358352777,
+  "clean_row_count": 283726,
+  "clean_target_counts": {
+    "0": 283253,
+    "1": 473
+  },
+  "duplicate_analysis": {
+    "exact_duplicate_group_count": 773,
+    "excess_exact_duplicate_rows": 1081,
+    "excess_exact_duplicates_by_class": {
+      "0": 1062,
+      "1": 19
+    },
+    "feature_duplicate_group_count": 773,
+    "feature_duplicate_groups_with_label_conflicts": 0,
+    "rows_in_exact_duplicate_groups": 1854,
+    "rows_in_feature_duplicate_groups": 1854
+  },
+  "duplicate_decision": "Exact duplicates are removed only from the derived clean dataset to reduce split leakage. The immutable raw source is retained unchanged.",
+  "duplicate_strategy": "drop-exact",
+  "generated_at_utc": "2026-08-21T10:26:51.015339+00:00",
+  "missing_value_policy": "No imputation: the approved raw source contains no missing values.",
+  "numeric_validity_policy": "All feature values must be finite; Time and Amount must be non-negative.",
+  "raw_row_count": 284807,
+  "rows_removed": 1081,
+  "target_conversion": "OpenML ARFF nominal strings '0'/'1' validated and converted to int8."
+}

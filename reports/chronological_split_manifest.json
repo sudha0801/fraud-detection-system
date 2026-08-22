@@ -1,0 +1,46 @@
+{
+  "actual_row_cut_indices": {
+    "train_end_exclusive": 198607,
+    "validation_end_exclusive": 241165
+  },
+  "manifest_schema_version": 1,
+  "nominal_row_cut_indices": {
+    "train_end_exclusive": 198608,
+    "validation_end_exclusive": 241167
+  },
+  "partitions": {
+    "test": {
+      "end_time_seconds": 172792.0,
+      "fraud_count": 52,
+      "fraud_rate": 0.0012217758041399402,
+      "legitimate_count": 42509,
+      "row_count": 42561,
+      "start_time_seconds": 151320.0
+    },
+    "train": {
+      "end_time_seconds": 132905.0,
+      "fraud_count": 366,
+      "fraud_rate": 0.0018428353482002145,
+      "legitimate_count": 198241,
+      "row_count": 198607,
+      "start_time_seconds": 0.0
+    },
+    "validation": {
+      "end_time_seconds": 151319.0,
+      "fraud_count": 55,
+      "fraud_rate": 0.0012923539640020678,
+      "legitimate_count": 42503,
+      "row_count": 42558,
+      "start_time_seconds": 132906.0
+    }
+  },
+  "protocol": "chronological_holdout_with_shared_timestamps_in_later_partition",
+  "requested_fractions": {
+    "test": 0.15000000000000005,
+    "train": 0.7,
+    "validation": 0.15
+  },
+  "target_column": "Class",
+  "test_set_policy": "The test partition is reserved for one final evaluation after model and threshold selection.",
+  "time_column": "Time"
+}

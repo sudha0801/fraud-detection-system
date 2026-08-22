@@ -1,0 +1,219 @@
+{
+  "derived_feature_columns": [
+    "Amount_log1p",
+    "Amount_is_zero"
+  ],
+  "feature_catalog": [
+    {
+      "available_at_prediction_time": true,
+      "count": 28,
+      "formula": "Provided unchanged by the approved source dataset.",
+      "included_in": [
+        "baseline_source",
+        "amount_engineered"
+      ],
+      "leakage_rationale": "Direct current-transaction fields; their original business semantics are anonymised.",
+      "name": "V1-V28",
+      "type": "source group",
+      "uses_target": false
+    },
+    {
+      "available_at_prediction_time": true,
+      "count": 1,
+      "formula": "Elapsed seconds from the dataset's first recorded transaction.",
+      "included_in": [
+        "baseline_source",
+        "amount_engineered"
+      ],
+      "leakage_rationale": "Direct field from the current record; never recoded as calendar time or day-of-week.",
+      "name": "Time",
+      "type": "source feature",
+      "uses_target": false
+    },
+    {
+      "available_at_prediction_time": true,
+      "count": 1,
+      "formula": "Provided non-negative transaction amount.",
+      "included_in": [
+        "baseline_source"
+      ],
+      "leakage_rationale": "Direct current-transaction field.",
+      "name": "Amount",
+      "type": "source feature",
+      "uses_target": false
+    },
+    {
+      "available_at_prediction_time": true,
+      "count": 1,
+      "formula": "log(1 + Amount)",
+      "included_in": [
+        "amount_engineered"
+      ],
+      "leakage_rationale": "Deterministic transform of the current amount; preserves zero values and uses no population statistic.",
+      "name": "Amount_log1p",
+      "type": "derived feature",
+      "uses_target": false
+    },
+    {
+      "available_at_prediction_time": true,
+      "count": 1,
+      "formula": "1 if Amount equals 0, otherwise 0.",
+      "included_in": [
+        "amount_engineered"
+      ],
+      "leakage_rationale": "Deterministic indicator of the current transaction amount.",
+      "name": "Amount_is_zero",
+      "type": "derived feature",
+      "uses_target": false
+    },
+    {
+      "available_at_prediction_time": false,
+      "count": 1,
+      "formula": "Historical fraud label supplied by the source.",
+      "included_in": [],
+      "leakage_rationale": "Never included in a model feature set.",
+      "name": "Class",
+      "type": "target",
+      "uses_target": true
+    }
+  ],
+  "fitted_or_target_dependent_transforms": [],
+  "generated_at_utc": "2026-08-21T15:34:13.905717+00:00",
+  "input_dataset": {
+    "path": "data/processed/creditcard_clean.csv.gz",
+    "sha256": "4fb118613925924c19da6af928473b71470b2d3f4f0e2b51a0c83bad21b5e3d1"
+  },
+  "manifest_schema_version": 2,
+  "model_feature_sets": {
+    "amount_engineered": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount_log1p",
+      "Amount_is_zero"
+    ],
+    "baseline_source": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ]
+  },
+  "partition_outputs": {
+    "test": {
+      "file_sha256": "c9286ab6812c2cc2f3a8bf0e6a6e7bdd843fe1ebf32ba5eff94968b8e59d18a2",
+      "path": "data/processed/creditcard_phase5_test.csv.gz",
+      "row_count": 42561
+    },
+    "train": {
+      "file_sha256": "a9ac555b7fa69a7e2311f72891c3d2d99a37c09fe26ca253234fb5c2b3e72145",
+      "path": "data/processed/creditcard_phase5_train.csv.gz",
+      "row_count": 198607
+    },
+    "validation": {
+      "file_sha256": "765f5d422a82737f9f4a910b85756012f4d19078c5511d7b15de4f3e96093769",
+      "path": "data/processed/creditcard_phase5_validation.csv.gz",
+      "row_count": 42558
+    }
+  },
+  "pipeline_order": [
+    "load validated Phase 4 clean data",
+    "create frozen chronological train/validation/test partitions",
+    "apply stateless feature transforms to each partition independently",
+    "write versioned Phase 5 partition outputs"
+  ],
+  "rejected_feature_families": [
+    "Customer, merchant, device, location, and category fields are absent from this data.",
+    "Historical/frequency features require entities not present in the source schema.",
+    "Calendar cycles are invalid because Time is elapsed seconds, not a calendar timestamp.",
+    "Target encodings, supervised selection, scaling, and SMOTE are deferred to later phases."
+  ],
+  "resampling": "not applied",
+  "source_feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "split_manifest_path": "reports/phase-05-chronological-split.json",
+  "split_protocol": "chronological_holdout_shared_timestamps_assigned_to_later_partition",
+  "target_handling": "Class is a label only and is excluded from every feature set."
+}

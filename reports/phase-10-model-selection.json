@@ -1,0 +1,67 @@
+{
+  "candidate_summaries": [
+    {
+      "experiment_id": "lr_engineered_smote_5pct",
+      "track": "Logistic Regression",
+      "training_seconds": 1.848,
+      "validation_f1": 0.8,
+      "validation_flag_rate": 0.0012923539640020678,
+      "validation_pr_auc": 0.8099522770276555,
+      "validation_precision": 0.8,
+      "validation_recall": 0.8,
+      "validation_roc_auc": 0.9792365458694894,
+      "validation_threshold": 0.9348716019498723
+    },
+    {
+      "experiment_id": "rf_engineered_weighted_d20",
+      "track": "Random Forest",
+      "training_seconds": 371.535,
+      "validation_f1": 0.8712871287128713,
+      "validation_flag_rate": 0.0010808778608017294,
+      "validation_pr_auc": 0.8748043348465512,
+      "validation_precision": 0.9565217391304348,
+      "validation_recall": 0.8,
+      "validation_roc_auc": 0.9606213892923067,
+      "validation_threshold": 0.15
+    },
+    {
+      "experiment_id": "if_normal_32k_full",
+      "track": "Isolation Forest",
+      "training_seconds": 5.029,
+      "validation_f1": 0.2621359223300971,
+      "validation_flag_rate": 0.0035480990648056768,
+      "validation_pr_auc": 0.09411127274823027,
+      "validation_precision": 0.17880794701986755,
+      "validation_recall": 0.4909090909090909,
+      "validation_roc_auc": 0.9603822617868685,
+      "validation_threshold": 0.5398126269292032
+    },
+    {
+      "experiment_id": "ae_normal_b12",
+      "track": "Normal-only autoencoder",
+      "training_seconds": 29.098,
+      "validation_f1": 0.5405405405405406,
+      "validation_flag_rate": 0.0021852530664034963,
+      "validation_pr_auc": 0.3182012461976021,
+      "validation_precision": 0.43010752688172044,
+      "validation_recall": 0.7272727272727273,
+      "validation_roc_auc": 0.9517206272070634,
+      "validation_threshold": 3.3135988589967225
+    }
+  ],
+  "manifest_schema_version": 1,
+  "phase": 10,
+  "selected_model": {
+    "experiment_id": "rf_engineered_weighted_d20",
+    "feature_set": "amount_engineered",
+    "model_refit_policy": "Refit this fixed configuration on combined train and validation data before the single test evaluation; do not alter configuration or threshold after test access.",
+    "selection_rationale": "Highest retained cross-track validation F1 (0.8713); the depth-20 class-weighted Random Forest also won the Phase 7 PR-AUC tie-break against the depth-14 forest.",
+    "threshold": 0.15,
+    "track": "supervised"
+  },
+  "selection_data_scope": "Validation-only records from Phases 6-9",
+  "selection_rule": "Retain the Phase 9 provisional reference: maximum validation F1, with PR-AUC and precision as documented tie-breakers in the prior candidate comparisons.",
+  "selection_timestamp_utc": "2026-08-21T17:31:05.104831+00:00",
+  "test_data_used_for_selection": false,
+  "test_evaluation_policy": "Evaluate exactly once on the frozen test partition at the fixed validation threshold. No test result may change model, hyperparameters, feature set, or threshold."
+}

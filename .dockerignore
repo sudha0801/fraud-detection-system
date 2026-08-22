@@ -1,0 +1,42 @@
+# Version-control and local environment state
+.git/
+.gitignore
+.env
+.env.*
+.venv/
+venv/
+.vscode/
+
+# Python caches, coverage, and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Transaction data and locally generated model artifacts never enter an image.
+data/raw/
+data/processed/
+data/external/
+models/
+*.joblib
+*.pkl
+*.h5
+*.keras
+
+# Development-only material
+docs/
+experiments/
+notebooks/
+tests/
+*.ipynb
+
+# Keep only the Phase 10 reports needed to select and checksum-verify the mounted model.
+reports/*
+!reports/phase-10-model-selection.json
+!reports/phase-10-final-test-evaluation.json
